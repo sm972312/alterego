@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alterego Signatures</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f4f7fa;
+            color: #132c4e;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .header img {
+            height: 54px;
+            width: auto;
+            margin-bottom: 12px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0e2a47;
+            margin-bottom: 6px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            color: #5a6c82;
+        }
+        
+        .search-box {
+            max-width: 420px;
+            margin: 0 auto 28px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 1.5px solid #d5dfe9;
+            border-radius: 10px;
+            outline: none;
+            background: #ffffff;
+            color: #0e2a47;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .search-box input:focus {
+            border-color: #008f4c;
+            box-shadow: 0 0 0 3px rgba(0, 143, 76, 0.12);
+        }
+        
+        ol.signature-list {
+            list-style: none;
+            counter-reset: sig-counter;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+        
+        ol.signature-list li {
+            counter-increment: sig-counter;
+        }
+        
+        ol.signature-list li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #0e2a47;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(14, 42, 71, 0.04);
+        }
+        
+        ol.signature-list li a::before {
+            content: counter(sig-counter, decimal-leading-zero);
+            font-size: 12px;
+            font-weight: 700;
+            color: #008f4c;
+            background: #e8f5ee;
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        ol.signature-list li a span {
+            flex: 1;
+        }
+        
+        ol.signature-list li a::after {
+            content: "↗";
+            font-size: 16px;
+            color: #94a3b8;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        
+        ol.signature-list li a:hover {
+            border-color: #008f4c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(14, 42, 71, 0.08);
+        }
+        
+        ol.signature-list li a:hover::after {
+            color: #008f4c;
+            transform: translate(2px, -2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://sm972312.github.io/alterego/img_new/logo.png" alt="AlterEgo Technology">
+            <h1>Email Signatures</h1>
+            <p>Click on your name to open and copy your email signature</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by name...">
+        </div>
+
+        <ol class="signature-list" id="signatureList">
+            <li>
+                <a href="https://sm972312.github.io/alterego/sneha-pandya.html" target="_blank">
+                    <span>Sneha Pandya</span>
+                </a>
+            </li>
+            <!-- <li>
+                <a href="https://sm972312.github.io/alterego/sneha-malek.html" target="_blank">
+                    <span>Sneha Malek</span>
+                </a>
+            </li> -->
+            <!-- Baaki 40 <li> items yahan add karte jayein -->
+        </ol>
+    </div>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('#signatureList li');
+            items.forEach(item => {
+                const name = item.textContent.toLowerCase();
+                item.style.display = name.includes(query) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
